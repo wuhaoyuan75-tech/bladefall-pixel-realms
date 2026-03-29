@@ -1,0 +1,205 @@
+@font-face {
+  font-family: "PressStart2P";
+  src: url("./assets/fonts/PressStart2P-Regular.ttf") format("truetype");
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #05070f;
+  color: #f5f6ff;
+  font-family: "PressStart2P", monospace;
+  image-rendering: pixelated;
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+  display: none;
+}
+
+.screen.visible {
+  display: flex;
+}
+
+#menuScreen {
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(103, 146, 255, 0.22), transparent 35%),
+    radial-gradient(circle at 80% 70%, rgba(150, 90, 255, 0.2), transparent 40%),
+    linear-gradient(180deg, #0a1022, #070a15);
+}
+
+.menu-card {
+  width: min(92vw, 760px);
+  border: 4px solid #94a6ff;
+  background: rgba(10, 15, 36, 0.95);
+  box-shadow: 0 0 0 6px #394a86, 0 14px 34px rgba(0, 0, 0, 0.5);
+  padding: 24px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.4;
+  color: #dde4ff;
+}
+
+p {
+  margin: 12px 0 0;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #cad6ff;
+}
+
+.menu-actions {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+button {
+  border: 3px solid #9fb0ff;
+  background: #455fc1;
+  color: #fff;
+  font-family: inherit;
+  font-size: 11px;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.12);
+}
+
+button.ghost {
+  background: #2c365d;
+}
+
+.help {
+  display: none;
+  margin-top: 14px;
+  border: 3px solid #5267ae;
+  background: #101935;
+  padding: 12px;
+}
+
+.help.visible {
+  display: block;
+}
+
+.help p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+#gameScreen {
+  display: none;
+  background: #0a0f1d;
+}
+
+#gameScreen.visible {
+  display: block;
+}
+
+#gameCanvas {
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  image-rendering: pixelated;
+}
+
+#hud {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  pointer-events: none;
+}
+
+#hud span {
+  background: rgba(13, 22, 47, 0.85);
+  border: 2px solid #7f96f4;
+  font-size: 10px;
+  padding: 6px 8px;
+}
+
+#hud b {
+  color: #ffffff;
+}
+
+#tipText {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  line-height: 1.6;
+  color: #e8eeff;
+  background: rgba(11, 16, 33, 0.85);
+  border: 2px solid #88a2ff;
+  padding: 8px 12px;
+}
+
+.panel {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 12, 24, 0.75);
+}
+
+.panel.visible {
+  display: flex;
+}
+
+.panel-card {
+  width: min(90vw, 760px);
+  border: 4px solid #99abff;
+  background: #101633;
+  box-shadow: 0 0 0 6px #425292;
+  padding: 20px;
+}
+
+.panel-card h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.panel-card .sub {
+  font-size: 11px;
+  color: #c7d5ff;
+}
+
+.shop-grid {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.shop-btn {
+  text-align: left;
+}
+
+@media (max-width: 780px) {
+  .shop-grid {
+    grid-template-columns: 1fr;
+  }
+  h1 {
+    font-size: 20px;
+  }
+}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>像素异界斩魔录</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <section id="menuScreen" class="screen visible">
+      <div class="menu-card">
+        <h1>像素异界斩魔录</h1>
+        <p>泰拉瑞亚风格 · 全屏像素战斗 · 细节人物建模</p>
+        <div class="menu-actions">
+          <button id="startBtn">开始冒险</button>
+          <button id="continueBtn">继续存档</button>
+          <button id="toggleHelpBtn" class="ghost">操作说明</button>
+        </div>
+        <div id="helpBox" class="help">
+          <p>移动：A / D</p>
+          <p>跳跃：W / 空格</p>
+          <p>攻击：J</p>
+          <p>挖掘/破坏：F</p>
+          <p>交互：E</p>
+          <p>目录/商店：B</p>
+          <p>暂停：ESC</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen">
+      <canvas id="gameCanvas"></canvas>
+
+      <div id="hud">
+        <span>等级 <b id="levelText">1</b></span>
+        <span>生命 <b id="hpText">100/100</b></span>
+        <span>积分 <b id="scoreText">0</b></span>
+        <span>武器 <b id="weaponText">未拾取</b></span>
+      </div>
+
+      <div id="tipText">先按 E 拾取斩魔剑，再去击败怪物。</div>
+
+      <div id="catalogPanel" class="panel">
+        <div class="panel-card">
+          <h2>目录与商店</h2>
+          <p class="sub">
+            这里是独立目录，不与游戏界面融合。按 B 关闭。
+          </p>
+          <div class="shop-grid">
+            <button class="shop-btn" data-item="blade">精钢像素刃（120）</button>
+            <button class="shop-btn" data-item="fire">赤焰短剑（220）</button>
+            <button class="shop-btn" data-item="armor">冒险者皮甲（160）</button>
+            <button class="shop-btn" data-item="boots">迅捷靴（130）</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="pausePanel" class="panel">
+        <div class="panel-card">
+          <h2>已暂停</h2>
+          <p class="sub">按 ESC 继续，或保存后返回菜单。</p>
+          <div class="menu-actions">
+            <button id="resumeBtn">继续</button>
+            <button id="saveBtn">保存</button>
+            <button id="backMenuBtn" class="ghost">返回主菜单</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script src="./game.js"></script>
+  </body>
+</html>
